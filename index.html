@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oasis Beauty Theme — Manual</title>
+<meta name="description" content="Setup guide, customisation and section reference for the Oasis beauty & skincare theme for Zid.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%237eb247'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --green: #7eb247;
+    --green-d: #5b8f31;
+    --mint: #e8f0e9;
+    --ink: #1f2937;
+    --text: #4b5563;
+    --muted: #9ca3af;
+    --border: #e5e7eb;
+    --soft: #f8faf6;
+    --code-bg: #0f172a;
+    --code-fg: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Poppins", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green-d); text-decoration: none; }
+  a:hover { color: var(--green); text-decoration: underline; }
+  /* topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 18px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .brand-name { font-weight: 700; color: var(--ink); font-size: 18px; letter-spacing: .04em; }
+  .brand-sub  { font-size: 11px; color: var(--green-d); font-weight: 600; letter-spacing: .14em; }
+  .top-links { display: flex; gap: 22px; font-size: 14px; }
+  .top-links a { color: var(--ink); font-weight: 500; }
+  /* layout */
+  .page { max-width: 1280px; margin: 0 auto; padding: 36px 28px 80px;
+          display: grid; grid-template-columns: 240px 1fr; gap: 56px; }
+  /* sidebar */
+  aside.toc {
+    position: sticky; top: 92px; align-self: start;
+    max-height: calc(100vh - 110px); overflow: auto; padding-right: 8px;
+  }
+  .toc h4 {
+    font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .1em;
+    margin: 18px 0 8px;
+  }
+  .toc a {
+    display: block; color: var(--text); padding: 6px 10px; margin-left: -10px;
+    border-radius: 6px; font-size: 14px;
+  }
+  .toc a:hover { background: var(--soft); color: var(--ink); text-decoration: none; }
+  .toc a.active { background: var(--mint); color: var(--green-d); font-weight: 600; }
+  /* content */
+  main { min-width: 0; }
+  h1 { color: var(--ink); font-size: 44px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { color: var(--ink); font-size: 28px; margin: 56px 0 14px; letter-spacing: -0.01em; scroll-margin-top: 80px; }
+  h3 { color: var(--ink); font-size: 19px; margin: 28px 0 8px; }
+  h4 { color: var(--ink); font-size: 15px; margin: 20px 0 6px; text-transform: uppercase; letter-spacing: .08em; }
+  p, ul, ol { margin: 0 0 14px; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 6px 0; }
+  code {
+    background: var(--mint); color: var(--green-d); padding: 1px 7px; border-radius: 4px;
+    font: 13.5px/1.4 "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  pre {
+    background: var(--code-bg); color: var(--code-fg); padding: 16px 20px; border-radius: 10px;
+    overflow: auto; font: 13.5px/1.55 "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    margin: 14px 0 20px;
+  }
+  pre code { background: transparent; color: inherit; padding: 0; }
+  blockquote {
+    border-left: 3px solid var(--green); margin: 16px 0; padding: 4px 16px;
+    background: var(--soft); color: var(--text);
+  }
+  /* hero */
+  .hero {
+    background: linear-gradient(135deg, #f6ece2 0%, #e8f0e9 100%);
+    border-radius: 18px; padding: 56px 48px;
+    margin-bottom: 40px; position: relative; overflow: hidden;
+  }
+  .hero .eyebrow {
+    color: var(--green-d); font-weight: 700; letter-spacing: .14em; font-size: 13px; text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .hero p.lead { font-size: 18px; max-width: 640px; }
+  .hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .pill {
+    display: inline-block; padding: 6px 14px; background: #fff; border: 1px solid var(--green);
+    color: var(--green-d); border-radius: 99px; font-size: 13px; font-weight: 600;
+  }
+  /* cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; background: #fff;
+  }
+  .card h3 { margin-top: 0; }
+  .swatch-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
+  .swatch {
+    display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px;
+    border: 1px solid var(--border); border-radius: 99px; background: #fff; font-size: 13px;
+  }
+  .swatch span.dot { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0,0,0,.08); }
+  /* tables */
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 22px; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-weight: 600; color: var(--ink); background: var(--soft); }
+  td code { white-space: nowrap; }
+  /* section heading */
+  .section-tag {
+    display: inline-block; padding: 3px 10px; background: var(--mint); color: var(--green-d);
+    border-radius: 6px; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  /* callout */
+  .callout {
+    border-radius: 12px; padding: 16px 20px; margin: 18px 0;
+    background: var(--soft); border-left: 3px solid var(--green);
+  }
+  .callout-title { font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  /* footer */
+  footer.foot {
+    border-top: 1px solid var(--border); padding: 28px; text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+  /* responsive */
+  @media (max-width: 900px) {
+    .page { grid-template-columns: 1fr; gap: 28px; padding: 24px 18px 60px; }
+    aside.toc { position: static; max-height: none; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+    .hero { padding: 36px 24px; border-radius: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <div class="brand-name">OASIS</div>
+        <div class="brand-sub">BEAUTY &amp; SKINCARE</div>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="#getting-started">Getting started</a>
+      <a href="#sections">Sections</a>
+      <a href="#templates">Templates</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+<aside class="toc">
+  <h4>Overview</h4>
+  <a href="#overview">Welcome</a>
+  <a href="#whats-included">What's included</a>
+
+  <h4>Getting started</h4>
+  <a href="#install">Install &amp; activate</a>
+  <a href="#first-run">First-run checklist</a>
+
+  <h4>Theme settings</h4>
+  <a href="#colors">Colors</a>
+  <a href="#typography">Typography</a>
+  <a href="#layout">Layout</a>
+  <a href="#social">Social links</a>
+  <a href="#header">Header &amp; nav</a>
+  <a href="#footer">Footer</a>
+
+  <h4>Home sections</h4>
+  <a href="#image_slider">Image slider</a>
+  <a href="#category_grid">Category grid</a>
+  <a href="#collection_cards">Collection cards</a>
+  <a href="#feature_products">Feature image + products</a>
+  <a href="#featured_products">Featured products</a>
+  <a href="#rich_text">Rich text</a>
+  <a href="#banner_split">Split banners</a>
+  <a href="#blog_teaser">Blog teaser</a>
+  <a href="#newsletter">Newsletter</a>
+
+  <h4>Templates</h4>
+  <a href="#templates">Page templates</a>
+  <a href="#product-page">Product page</a>
+  <a href="#category-page">Category page</a>
+
+  <h4>More</h4>
+  <a href="#localisation">Localisation (AR / EN)</a>
+  <a href="#customising">Customising</a>
+  <a href="#faq">FAQ</a>
+  <a href="#support">Support</a>
+</aside>
+
+<main>
+
+<section class="hero">
+  <p class="eyebrow">Zid Theme · v1.0</p>
+  <h1>Oasis — Beauty &amp; Skincare</h1>
+  <p class="lead">A bright, RTL-first storefront theme crafted for clean beauty, skincare,
+    makeup and fragrance brands selling through Zid. Mobile-ready, bilingual (Arabic / English)
+    and fully customisable from the theme editor — no code required.</p>
+  <div class="hero-meta">
+    <span class="pill">RTL &amp; LTR</span>
+    <span class="pill">Bilingual AR / EN</span>
+    <span class="pill">9 home sections</span>
+    <span class="pill">Mobile optimised</span>
+    <span class="pill">Mega menu</span>
+    <span class="pill">Wishlist &amp; cart</span>
+  </div>
+</section>
+
+<h2 id="overview">Welcome to Oasis</h2>
+<p>Oasis is built for cosmetics and personal-care merchants who want a polished
+  storefront out of the box. Every page — home, category, product, cart, blog —
+  is laid out with beauty content in mind: serum bottles, lipsticks, fragrance,
+  routine sets and gift bundles all sit comfortably side by side.</p>
+<p>The theme follows Zid's section &amp; template structure so you can rearrange
+  home modules, edit copy and swap imagery directly from the theme editor.</p>
+
+<h2 id="whats-included">What's included</h2>
+<div class="grid-3">
+  <div class="card">
+    <h3>9 home sections</h3>
+    <p>Image slider, category grid, collection cards, feature-image + product grid,
+      featured products row, rich text, split banners, blog teaser, and newsletter.</p>
+  </div>
+  <div class="card">
+    <h3>Full template set</h3>
+    <p>Home, product, category, products listing, cart, blog, blogs, FAQs, questions,
+      reviews, shipping &amp; payment, page, and a 404.</p>
+  </div>
+  <div class="card">
+    <h3>Bilingual locale files</h3>
+    <p>Arabic (default) and English <code>.po</code> translation files included
+      and ready to extend.</p>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="getting-started">Getting started</h2>
+
+<h3 id="install">1. Install &amp; activate</h3>
+<ol>
+  <li>From the Zid theme upload page choose <strong>Upload theme</strong> and pick
+    <code>zid-theme.zip</code> from your download.</li>
+  <li>Once uploaded, click <strong>Activate</strong> to make it the live theme,
+    or <strong>Preview</strong> to try it on a staging copy first.</li>
+  <li>Open the <strong>Theme editor</strong> from the Zid dashboard to start customising.</li>
+</ol>
+
+<div class="callout">
+  <p class="callout-title">Tip — preview before going live</p>
+  <p>You can keep your current theme active while you tweak Oasis. Only click
+    <strong>Publish</strong> when you're happy with the result.</p>
+</div>
+
+<h3 id="first-run">2. First-run checklist</h3>
+<ul>
+  <li>Set your <strong>primary color</strong> and <strong>logo</strong> under Theme settings.</li>
+  <li>Add at least one slide to the <strong>Image slider</strong> on the home page.</li>
+  <li>Connect your <strong>social links</strong> (Instagram, TikTok, WhatsApp) so the
+    header utility bar and footer icons populate.</li>
+  <li>Build out the <strong>Category grid</strong> with at least four categories.</li>
+  <li>Set up <strong>shipping zones</strong> and <strong>payment methods</strong> from Zid's main settings (outside the theme).</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="theme-settings">Theme settings</h2>
+<p>Theme-wide settings live under <em>Theme editor &rarr; General settings</em>.</p>
+
+<h3 id="colors">Colors</h3>
+<p>Oasis ships with a soft leaf-green and mint palette that suits clean-beauty
+  brands, but every token is editable.</p>
+<div class="swatch-row">
+  <div class="swatch"><span class="dot" style="background:#7eb247"></span>Primary <code>#7eb247</code></div>
+  <div class="swatch"><span class="dot" style="background:#5b8f31"></span>Secondary <code>#5b8f31</code></div>
+  <div class="swatch"><span class="dot" style="background:#e8f0e9"></span>Mint accent <code>#e8f0e9</code></div>
+  <div class="swatch"><span class="dot" style="background:#ffffff;border:1px solid #ddd"></span>Background <code>#ffffff</code></div>
+  <div class="swatch"><span class="dot" style="background:#2a2a2a"></span>Text <code>#2a2a2a</code></div>
+  <div class="swatch"><span class="dot" style="background:#8a8a8a"></span>Muted <code>#8a8a8a</code></div>
+</div>
+
+<table>
+  <tr><th>Setting</th><th>What it controls</th></tr>
+  <tr><td><code>primary</code></td><td>Buttons, links, price color, active nav state</td></tr>
+  <tr><td><code>secondary</code></td><td>Hover states and headline accents</td></tr>
+  <tr><td><code>accent</code></td><td>Mint nav strip, chips, soft backgrounds</td></tr>
+  <tr><td><code>background</code></td><td>Page background</td></tr>
+  <tr><td><code>text</code></td><td>Body text</td></tr>
+  <tr><td><code>muted</code></td><td>Secondary / placeholder text</td></tr>
+  <tr><td><code>border</code></td><td>Card borders and dividers</td></tr>
+</table>
+
+<h3 id="typography">Typography</h3>
+<p>The theme defaults to Tajawal / Cairo for Arabic-first stores. Override the
+  font family from the theme editor — any Google Font or self-hosted family
+  works, just paste the full <code>font-family</code> stack.</p>
+
+<h3 id="layout">Layout</h3>
+<ul>
+  <li><code>container_width</code> — page max width in pixels (default <code>1320</code>).</li>
+  <li><code>border_radius</code> — global card &amp; button corner radius (default <code>14</code>).</li>
+</ul>
+
+<h3 id="social">Social links</h3>
+<p>Add your social URLs (Instagram, X / Twitter, Facebook, TikTok, Snapchat, YouTube,
+  WhatsApp number). Icons appear automatically in the header utility bar
+  and footer.</p>
+
+<!-- ===================================================================== -->
+<h2 id="header">Header &amp; navigation</h2>
+<p>The header has three rows: a mint <strong>utility bar</strong>, a white
+  <strong>main bar</strong> with logo / search / cart, and a <strong>primary nav</strong>
+  strip below.</p>
+
+<h3>Utility bar</h3>
+<p>Edit the announcement text and contact line from <em>Header settings</em>.</p>
+
+<h3>Main bar</h3>
+<ul>
+  <li><strong>Logo</strong> — upload a square or wide logo image. The brand text
+    falls back if no image is set.</li>
+  <li><strong>Search placeholder</strong> — translate from the locale files.</li>
+  <li>Cart count auto-updates from the cart drawer; wishlist requires the wishlist
+    app to be enabled in Zid.</li>
+</ul>
+
+<h3>Primary nav &amp; mega menu</h3>
+<p>The primary nav reads from the Zid menu builder. Add a top-level
+  category and assign up to two columns of links beneath it to activate the
+  mega-menu treatment.</p>
+
+<!-- ===================================================================== -->
+<h2 id="footer">Footer</h2>
+<p>The footer has four configurable link columns plus a newsletter snippet and
+  a payment-methods strip. Edit columns from <em>Footer settings</em> in the
+  theme editor.</p>
+
+<!-- ===================================================================== -->
+<h2 id="sections">Home sections</h2>
+<p>The home page is built from sections you can reorder, hide, or duplicate.
+  Below is what each section does and the settings it accepts.</p>
+
+<h3 id="image_slider"><span class="section-tag">Section</span><br>Image slider</h3>
+<p>The hero carousel at the top of the home page.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th><th>Notes</th></tr>
+  <tr><td><code>autoplay</code></td><td>checkbox</td><td>Cycle slides automatically.</td></tr>
+  <tr><td><code>hide_dots</code></td><td>checkbox</td><td>Hide the pagination dots.</td></tr>
+  <tr><td><code>hide_arrows</code></td><td>checkbox</td><td>Hide previous / next arrows.</td></tr>
+  <tr><td><code>slides</code></td><td>list</td><td>Each slide: image, headline, sub-headline, CTA label, CTA URL.</td></tr>
+</table>
+
+<h3 id="category_grid"><span class="section-tag">Section</span><br>Category grid</h3>
+<p>Shop-by-category showcase, usually 4 or 6 cards.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+  <tr><td><code>cta_url</code></td><td>text — "View all" link</td></tr>
+  <tr><td><code>items</code></td><td>list — image, label, link, icon</td></tr>
+</table>
+
+<h3 id="collection_cards"><span class="section-tag">Section</span><br>Collection cards</h3>
+<p>Larger lifestyle / collection tiles. Good for "New arrivals" or "Best sellers".</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+  <tr><td><code>cta_url</code></td><td>text</td></tr>
+  <tr><td><code>items</code></td><td>list — image, title, link</td></tr>
+</table>
+
+<h3 id="feature_products"><span class="section-tag">Section</span><br>Feature image + product grid</h3>
+<p>Editorial image on one side, a 4-up product grid on the other.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+  <tr><td><code>cta_url</code> / <code>cta_label</code></td><td>text</td></tr>
+  <tr><td><code>feature_image</code></td><td>image</td></tr>
+  <tr><td><code>feature_text</code></td><td>text</td></tr>
+  <tr><td><code>feature_link</code></td><td>text</td></tr>
+  <tr><td><code>products</code></td><td>products picker — 4 recommended</td></tr>
+</table>
+
+<h3 id="featured_products"><span class="section-tag">Section</span><br>Featured products</h3>
+<p>Standalone product carousel with an optional promotional banner.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code> / <code>subtitle</code></td><td>text</td></tr>
+  <tr><td><code>products</code></td><td>products picker</td></tr>
+  <tr><td><code>cta_url</code> / <code>cta_label</code></td><td>text</td></tr>
+  <tr><td><code>banner_image</code></td><td>image</td></tr>
+  <tr><td><code>banner_text</code></td><td>text</td></tr>
+  <tr><td><code>banner_cta_label</code> / <code>banner_link</code></td><td>text</td></tr>
+</table>
+
+<h3 id="rich_text"><span class="section-tag">Section</span><br>Rich text</h3>
+<p>Marketing copy block — supports an optional decorative image on the side.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+  <tr><td><code>body</code></td><td>richtext</td></tr>
+  <tr><td><code>cta_url</code> / <code>cta_label</code></td><td>text</td></tr>
+  <tr><td><code>alignment</code></td><td>text — <code>left</code>, <code>center</code>, <code>right</code> or <code>start</code>/<code>end</code></td></tr>
+  <tr><td><code>feature_image</code></td><td>image (optional)</td></tr>
+</table>
+
+<h3 id="banner_split"><span class="section-tag">Section</span><br>Split banners</h3>
+<p>Two side-by-side promotional banners, each with an eyebrow, title and CTA.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>banners</code></td><td>list of 2 — image, eyebrow, title, CTA label, link</td></tr>
+</table>
+
+<h3 id="blog_teaser"><span class="section-tag">Section</span><br>Blog teaser</h3>
+<p>Pulls the latest 3 blog posts.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+</table>
+
+<h3 id="newsletter"><span class="section-tag">Section</span><br>Newsletter</h3>
+<p>Sign-up block — connects to Zid's built-in newsletter capture.</p>
+<table>
+  <tr><th>Setting</th><th>Type</th></tr>
+  <tr><td><code>title</code></td><td>text</td></tr>
+  <tr><td><code>subtitle</code></td><td>textarea</td></tr>
+  <tr><td><code>button_label</code></td><td>text</td></tr>
+</table>
+
+<!-- ===================================================================== -->
+<h2 id="templates">Page templates</h2>
+<p>Templates control how individual pages render. Most don't need editing
+  unless you want to deeply customise the layout.</p>
+
+<table>
+  <tr><th>Template</th><th>Used for</th></tr>
+  <tr><td><code>home.jinja</code></td><td>Home page — composed from the sections above</td></tr>
+  <tr><td><code>product.jinja</code></td><td>Single product detail</td></tr>
+  <tr><td><code>category.jinja</code></td><td>Category landing with filters &amp; grid</td></tr>
+  <tr><td><code>products.jinja</code></td><td>All-products listing</td></tr>
+  <tr><td><code>categories.jinja</code></td><td>All-categories overview</td></tr>
+  <tr><td><code>cart.jinja</code></td><td>Cart page with summary &amp; checkout CTA</td></tr>
+  <tr><td><code>blog.jinja</code> / <code>blogs.jinja</code></td><td>Blog post and blog index</td></tr>
+  <tr><td><code>page.jinja</code></td><td>Static pages (about, terms, etc.)</td></tr>
+  <tr><td><code>faqs.jinja</code> / <code>questions.jinja</code></td><td>FAQ pages</td></tr>
+  <tr><td><code>reviews.jinja</code></td><td>All-reviews page</td></tr>
+  <tr><td><code>shipping_payment.jinja</code></td><td>Shipping &amp; payment info</td></tr>
+  <tr><td><code>404_not_found.jinja</code></td><td>404 page</td></tr>
+</table>
+
+<h3 id="product-page">Product page features</h3>
+<ul>
+  <li>Main gallery with up to 4 thumbnails</li>
+  <li>Variant selector (size, color, scent — any product option)</li>
+  <li>Quantity stepper, add-to-cart, wishlist button</li>
+  <li>Trust chips (delivery, guarantee, support) — edit copy in the locale file</li>
+  <li>Tabbed description: Description, How to use, Ingredients, Reviews</li>
+  <li>Star ratings pulled from Zid's review app (if installed)</li>
+</ul>
+
+<h3 id="category-page">Category page features</h3>
+<ul>
+  <li>Left filter sidebar — category, skin type, concern, price</li>
+  <li>Sort dropdown — featured / newest / price asc/desc</li>
+  <li>Toggle between grid &amp; list views</li>
+  <li>4-column responsive product grid</li>
+</ul>
+
+<!-- ===================================================================== -->
+<h2 id="localisation">Localisation (AR / EN)</h2>
+<p>Two locale files live in <code>locale/</code>:</p>
+<pre><code>locale/
+  ar/LC_MESSAGES/messages.po
+  en/LC_MESSAGES/messages.po</code></pre>
+<p>To customise UI copy (button labels, empty states, etc.), edit the matching
+  <code>msgstr</code> entry in each file. Arabic is the default direction —
+  the layout flips automatically when the browser locale is set to English.</p>
+
+<h2 id="customising">Customising further</h2>
+<p>CSS lives in <code>assets/theme.css</code>. The whole palette flows from a
+  set of CSS custom properties at the top of the file:</p>
+<pre><code>--sgc-primary:    #7eb247;
+--sgc-primary-d:  #5b8f31;
+--sgc-mint:       #e8f0e9;
+--bs-primary:     var(--sgc-primary);</code></pre>
+<p>For RTL-specific overrides see <code>assets/theme.rtl.css</code>. JS for the
+  cart drawer, mobile nav and lazy-loaded images is in
+  <code>assets/theme.js</code>.</p>
+
+<!-- ===================================================================== -->
+<h2 id="faq">FAQ</h2>
+
+<h3>Can I use this theme for a non-beauty store?</h3>
+<p>Yes — the design is plant- and beauty-flexible. Swap out the section copy
+  and product imagery and the palette can be retuned from theme settings.</p>
+
+<h3>Does the theme support COD (cash on delivery)?</h3>
+<p>COD is configured in Zid's payment settings, not the theme. The theme
+  automatically renders any payment method you enable.</p>
+
+<h3>Will my existing reviews / wishlist app work?</h3>
+<p>Yes. The theme uses Zid's standard product / review / wishlist hooks, so any
+  official Zid app that integrates with the storefront will work out of the box.</p>
+
+<h3>How do I switch the default language to English?</h3>
+<p>From the Zid dashboard set the store's primary language to English. The
+  theme will switch direction (LTR) and pull copy from
+  <code>locale/en/LC_MESSAGES/messages.po</code>.</p>
+
+<h3>Can I edit Jinja templates directly?</h3>
+<p>Yes. Templates are plain Jinja files. Edit them in any text editor, then
+  re-upload the zip — or use Zid's CLI tooling for a faster preview loop.</p>
+
+<!-- ===================================================================== -->
+<h2 id="support">Support</h2>
+<p>If something isn't working as expected, please open a support request through
+  the Zid theme dashboard and include:</p>
+<ul>
+  <li>Your store URL</li>
+  <li>The theme version (visible in the theme editor)</li>
+  <li>A short description and a screenshot</li>
+</ul>
+<p>Updates and changelog entries will be posted on this manual page.</p>
+
+</main>
+</div>
+
+<footer class="foot">
+  Oasis · Beauty &amp; Skincare theme for Zid · v1.0 · &copy; 2026
+</footer>
+
+<script>
+  // Highlight active section in the sidebar
+  const links = Array.from(document.querySelectorAll('aside.toc a'));
+  const map = new Map();
+  links.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    const el = document.getElementById(id);
+    if (el) map.set(el, a);
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.remove('active'));
+        const a = map.get(e.target);
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  map.forEach((_, el) => obs.observe(el));
+</script>
+
+</body>
+</html>
